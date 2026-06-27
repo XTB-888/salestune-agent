@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基础样式：暗色主题 */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-family: theme('fontFamily.sans');
+  }
+
+  /* 滚动条美化 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  /* 通用卡片容器 */
+  .card {
+    @apply rounded-xl border border-rule bg-bg2 shadow-card;
+  }
+
+  /* 表单输入控件 */
+  .input-field {
+    @apply w-full rounded-lg border border-rule bg-bg px-3 py-2 text-ink placeholder:text-muted
+           focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors;
+  }
+
+  /* 主按钮 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 font-medium text-white
+           hover:bg-blue-500 active:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50 transition-colors;
+  }
+
+  /* 次按钮 */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-rule bg-bg2 px-4 py-2 font-medium text-ink
+           hover:border-accent hover:text-accent transition-colors;
+  }
+
+  /* 标签 */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-rule bg-bg px-2.5 py-0.5 text-xs text-muted;
+  }
+}
